@@ -1,3 +1,4 @@
+import API from "./api";
 import { useState, useEffect } from "react";
 import "./App.css";
 import heroImg from "./assets/hero.jpg";
@@ -29,7 +30,7 @@ const [incidentDescription, setIncidentDescription] = useState("");
   }
 }, []);
 useEffect(() => {
-  fetch("http://127.0.0.1:5000/api/disasters/active")
+  fetch(`${API}/api/disasters/active`)
     .then((response) => response.json())
     .then((data) => setDisasterAlerts(data))
     .catch((error) =>
@@ -494,7 +495,7 @@ const getNearbyServices = () => {
   }
 
   try {
-    const response = await fetch("http://127.0.0.1:5000/api/register", {
+    const response = await fetch(`${API}/api/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -661,7 +662,7 @@ const getNearbyServices = () => {
 
         try {
           const response = await fetch(
-            "http://127.0.0.1:5000/api/incidents",
+            `${API}/api/incidents`,
             {
               method: "POST",
               headers: {

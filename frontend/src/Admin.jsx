@@ -1,3 +1,4 @@
+import API from "./api";
 import React, { useState, useEffect } from "react";
 import "./Admin.css";
 
@@ -18,22 +19,22 @@ const [alertDescription, setAlertDescription] = useState("");
 
   // Fetch Dashboard Data
   const fetchDashboardData = () => {
-    fetch("http://127.0.0.1:5000/api/sos")
+    fetch(`${API}/api/sos`)
       .then((response) => response.json())
       .then((data) => setSosRequests(data))
       .catch((error) => console.error("SOS Fetch Error:", error));
 
-    fetch("http://127.0.0.1:5000/api/tourists")
+    fetch(`${API}/api/tourists`)
       .then((response) => response.json())
       .then((data) => setTourists(data))
       .catch((error) => console.error("Tourist Fetch Error:", error));
 
-    fetch("http://127.0.0.1:5000/api/incidents")
+    fetch(`${API}/api/incidents`)
       .then((response) => response.json())
       .then((data) => setIncidents(data))
       .catch((error) => console.error("Incident Fetch Error:", error));
 
-    fetch("http://127.0.0.1:5000/api/disasters")
+    fetch(`${API}/api/disasters`)
   .then((response) => response.json())
   .then((data) => setDisasters(data))
   .catch((error) => console.error("Disaster Fetch Error:", error));
@@ -193,7 +194,7 @@ const [alertDescription, setAlertDescription] = useState("");
 
       try {
         const response = await fetch(
-          "http://127.0.0.1:5000/api/disasters",
+          `${API}/api/disasters`,
           {
             method: "POST",
             headers: {
@@ -255,7 +256,7 @@ const [alertDescription, setAlertDescription] = useState("");
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/api/disasters/${item.id}`,
+        `${API}/api/disasters/${item.id}`
         { method: "DELETE" }
       );
 
@@ -312,7 +313,7 @@ const [alertDescription, setAlertDescription] = useState("");
                 onClick={async () => {
                   try {
                     const response = await fetch(
-                      `http://127.0.0.1:5000/api/incidents/${item.id}`,
+                      `${API}/api/incidents/${item.id}`
                       {
                         method: "PUT",
                         headers: {
@@ -398,7 +399,7 @@ const [alertDescription, setAlertDescription] = useState("");
 
                   try {
                     const response = await fetch(
-                      `http://127.0.0.1:5000/api/tourists/${tourist.id}`,
+                      `${API}/api/tourists/${tourist.id}`
                       { method: "DELETE" }
                     );
 
@@ -457,7 +458,7 @@ const [alertDescription, setAlertDescription] = useState("");
           onClick={async () => {
             try {
               const response = await fetch(
-                `http://127.0.0.1:5000/api/sos/${item.id}`,
+                `${API}/api/sos/${item.id}`
                 {
                   method: "PUT",
                   headers: {
@@ -499,7 +500,7 @@ const [alertDescription, setAlertDescription] = useState("");
 
           try {
             const response = await fetch(
-              `http://127.0.0.1:5000/api/sos/${item.id}`,
+              `${API}/api/sos/${item.id}`
               { method: "DELETE" }
             );
 
