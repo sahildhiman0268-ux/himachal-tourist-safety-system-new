@@ -1,3 +1,3 @@
-const API = "http://localhost:5000";
+const API = "https://himachal-tourist-safety-system-new.onrender.com";
 
 export default API;
