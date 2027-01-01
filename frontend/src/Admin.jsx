@@ -345,6 +345,35 @@ function Admin() {
                 Mark as Resolved
               </button>
             )}
+
+            {/* Delete Incident */}
+            <button
+              onClick={async () => {
+                if (!window.confirm("Are you sure you want to delete this incident report?")) return;
+
+                try {
+                  const response = await fetch(
+                    `${API}/api/incidents/${item.id}`,
+                    { method: "DELETE" }
+                  );
+
+                  if (!response.ok) {
+                    throw new Error("Delete failed");
+                  }
+
+                  setIncidents((prev) =>
+                    prev.filter((incident) => incident.id !== item.id)
+                  );
+
+                  alert("Incident report deleted successfully!");
+                } catch (error) {
+                  console.error(error);
+                  alert("Unable to delete incident report!");
+                }
+              }}
+            >
+              Delete Incident
+            </button>
           </div>
         ))
       )}

@@ -6,7 +6,7 @@ app = Flask(__name__)
 CORS(app)
 
 
-# Database connection
+# Database Connection
 def get_db_connection():
     conn = sqlite3.connect("database.db")
     conn.row_factory = sqlite3.Row
@@ -107,7 +107,6 @@ def create_disaster_table():
             "ALTER TABLE disaster_alerts ADD COLUMN expires_at TEXT"
         )
 
-    # Give existing alerts without expiry 24 hours
     conn.execute("""
         UPDATE disaster_alerts
         SET expires_at = datetime('now', '+24 hours')
@@ -279,7 +278,7 @@ def get_sos_requests():
 @app.route('/api/sos/<int:sos_id>', methods=['PUT'])
 def update_sos_status(sos_id):
     data = request.get_json() or {}
-    status = data.get('status')
+    status = data.get("status")
 
     if status not in ['Pending', 'Resolved']:
         return jsonify({
@@ -308,6 +307,8 @@ def update_sos_status(sos_id):
         "message": "SOS status updated successfully",
         "status": status
     })
+
+
 # Delete SOS Request API
 @app.route('/api/sos/<int:sos_id>', methods=['DELETE'])
 def delete_sos(sos_id):
@@ -426,6 +427,32 @@ def update_incident_status(incident_id):
         "status": "success",
         "message": "Incident status updated successfully!"
     })
+
+
+# Delete Incident Report API
+@app.route('/api/incidents/<int:incident_id>', methods=['DELETE'])
+def delete_incident(incident_id):
+    conn = get_db_connection()
+
+    cursor = conn.execute(
+        "DELETE FROM incident_reports WHERE id = ?",
+        (incident_id,)
+    )
+
+    conn.commit()
+    deleted = cursor.rowcount
+    conn.close()
+
+    if deleted == 0:
+        return jsonify({
+            "status": "error",
+            "message": "Incident not found"
+        }), 404
+
+    return jsonify({
+        "status": "success",
+        "message": "Incident report deleted successfully"
+    }), 200
 
 
 # Submit Disaster Alert API
