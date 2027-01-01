@@ -518,8 +518,9 @@ const getNearbyServices = () => {
     alert("Tourist details saved successfully!");
 
   } catch (error) {
-    alert("Unable to save tourist details. Please check backend.");
-  }
+  console.error("Tourist Registration Error:", error);
+  alert("Registration Error: " + error.message);
+}
 }}
 >
   Save Tourist Details
