@@ -256,9 +256,9 @@ const [alertDescription, setAlertDescription] = useState("");
 
     try {
       const response = await fetch(
-        `${API}/api/disasters/${item.id}`
-        { method: "DELETE" }
-      );
+  `${API}/api/disasters/${item.id}`,
+  { method: "DELETE" }
+);
 
       if (!response.ok) {
         throw new Error("Delete failed");
